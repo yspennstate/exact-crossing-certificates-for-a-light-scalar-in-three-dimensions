@@ -1,0 +1,748 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{array,longtable,booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={Exact Crossing Certificates for a Light Scalar in Three Dimensions},pdfauthor={Yitzchak Shmalo}}
+\title{Exact Crossing Certificates for a Light Scalar in Three Dimensions}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the crossing equation for the four-point function of a real scalar of dimension $d$ in three dimensions.
+We assume a convergent, countable block expansion with the identity, even spins, unitary dimensions and positive
+coefficients. We prove that for $1/2\le d\le 0.5295$ the expansion contains a nonidentity scalar of dimension below
+$3/2$. For $1/2\le d\le 0.505$ we obtain the stronger bound $6/5$. Neither statement requires a spectral gap.
+Two linear functionals with binary rational coefficients suffice. An exact sign check over $\mathbb{Q}(\sqrt2)$
+covers every primary dimension and spin, all descendants and the entire interval of external dimensions.
+For the lattice Ising model this conclusion requires a conformally invariant scaling limit whose spin
+four-point function satisfies these hypotheses and whose spin dimension lies in the indicated range.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 81T40 (primary); 90C05, 65G30 (secondary).
+
+\noindent\emph{Keywords.} conformal bootstrap, crossing symmetry, linear functionals, exact certificates, Bernstein
+polynomials.
+
+\section{Introduction}\label{sec:intro}
+The linear-functional method of Rattazzi, Rychkov, Tonni and Vichi~\cite{RRTV} turns crossing symmetry of a four-point
+function into upper bounds on the dimension of the lightest scalar exchanged. In three dimensions El-Showk, Paulos,
+Poland, Rychkov, Simmons-Duffin and Vichi~\cite{ElShowk2012} located a kink in the bound near the critical Ising
+point. Kos, Poland and Simmons-Duffin~\cite{KPS2014} used mixed correlators to study this region.
+Together with Vichi they isolated a small island~\cite{KPSV2016}. Chang et al.~\cite{Chang2025} sharpened the bounds with the stress tensor.
+The numerical bounds use finite truncations. \leavevmode\phantomsection\label{cx:island}Write $\Delta_\sigma$ for the dimension of the Ising spin field
+and call a scalar \emph{relevant} if its dimension is less than three.
+Reehorst~\cite[Theorem~2]{Reehorst2026} certifies an exclusion region around the Ising island in exact arithmetic for
+$\Delta_\sigma\in[0.505,0.5405]$. He assumes that the odd sector has a single relevant scalar, that there is at most
+one relevant even scalar and that there is a gap above the stress tensor in the spin-two sector.
+He lists removal of the spin-two gap as an open problem.
+
+We prove that the crossing equation of a single correlator forces an exchanged scalar below $3/2$
+throughout the interval $1/2\le d\le0.5295$.
+We impose no uniqueness hypothesis on relevant scalars and no gap in any spin sector.
+A certificate must control every spin, every descendant and a closed interval of external dimensions including
+the free endpoint $d=1/2$. We write the action of a functional on a single radial term
+$r^E P_j(\cos\varphi)$ as $r_*^E\,4^d$ times a polynomial in
+$\sqrt2E$, $j(j+1)$ and $d$ with rational coefficients (\cref{lem:node}). Positivity of the radial coefficients of the
+blocks, proved by Hogervorst and Rychkov~\cite{HR2013}, then reduces the infinitely many conditions to finitely many
+polynomial sign conditions on boxes, which Bernstein expansion decides in $\mathbb{Q}(\sqrt2)$. The Bernstein test and the
+compactified spin tail follow the method of~\cite{Reehorst2026}. We found the functionals by floating-point linear
+programming. The proof uses only their binary rational weights.
+
+\begin{theorem}\label{thm:main}
+Let $\mathcal{S}$ be a crossing solution of external dimension $d$ (\cref{def:solution}).
+\begin{enumerate}
+\item If $1/2\le d\le 101/200$, then $\mathcal{S}$ contains a scalar of dimension less than $6/5$.
+\item If $101/200\le d\le 1059/2000$, then $\mathcal{S}$ contains a scalar of dimension less than $3/2$.
+\end{enumerate}
+In particular every crossing solution with $1/2\le d\le 0.5295$ contains a scalar of dimension less than $3/2$.
+\end{theorem}
+
+In other words, an expansion containing only the identity, scalars of dimension at least $3/2$
+and fields of positive spin cannot satisfy crossing in this interval.
+We call the certificates in parts 1 and 2 of the theorem A and B, respectively.
+For example, at $d=0.505$ either certificate applies, so we can use the sharper threshold $6/5$.
+At $d=0.518$ the second certificate forces a scalar below $3/2$, regardless of the number of other light scalars.
+The numerical bound in~\cite{ElShowk2012} is about $1.41$ near $d=0.518$.
+At the Ising spin dimension, Ghosh and Zheng~\cite[Section~5.1]{GZ2026} extrapolate the scalar gap
+using both product analytic functionals and derivatives. Our bound is weaker there.
+It holds on a closed interval by a finite exact computation under the hypotheses of \cref{def:solution}.
+An earlier result of the author~\cite{ShmaloPower} bounds the decay of the critical lattice
+two-point function. If its power-law exponent is $2\Delta_\sigma$, those bounds give
+$1/2<\Delta_\sigma\le3/4$. They leave open both the sharper upper bound on
+$\Delta_\sigma$ needed here and the spectrum of the four-point function.
+\Cref{rem:ising} explains the significance of the threshold $3/2$ for the Ising model.
+\Cref{fig:intervals} shows where the two bounds meet.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[->] (-.35,0)--(11.2,0) node[right] {$d$};
+ \foreach \pos/\lab in {0/0.500,1.8/0.505,6.48/0.518,10.62/0.5295}
+   \draw (\pos,.07)--(\pos,-.07) node[below] {$\lab$};
+ \draw[dotted] (1.8,.05)--(1.8,1.1);
+ \draw[very thick] (0,.5)--(1.8,.5) node[midway,above] {A};
+ \draw[very thick] (1.8,1.1)--(10.62,1.1) node[midway,above] {B};
+ \foreach \pos/\v in {0/.5,1.8/.5,1.8/1.1,10.62/1.1}
+  \fill (\pos,\v) circle (2.1pt);
+ \node[left] at (-.15,.5) {$6/5$};
+ \node[left] at (-.15,1.1) {$3/2$};
+\end{tikzpicture}
+\caption{External dimensions certified by A and B. Both intervals include their endpoints.
+The scalar dimension lies strictly below the marked height. At the common endpoint the lower height applies.}
+\label{fig:intervals}
+\end{figure}
+
+\Cref{sec:setup} fixes the conventions and the class of crossing solutions.
+\Cref{sec:blocks} derives the radial recursion and expands a radial term at the crossing symmetric point.
+\Cref{sec:proof} proves \cref{thm:main} from the two certificates. \Cref{sec:computation} describes the exact check
+and two tests that must fail. The \hyperref[sec:notation]{table of notation} at the end gives
+the section and defining passage for each symbol.
+
+\section{Crossing solutions}\label{sec:setup}
+\leavevmode\phantomsection\label{def:cross}The two cross-ratio coordinates $z,\bar z$ vary independently near $1/2$.
+Here the bar distinguishes the second coordinate and need not denote complex conjugation.
+Write $u=z\bar z$ and $v=(1-z)(1-\bar z)$. With the square root positive at the centre, use the radial
+coordinate of~\cite{HR2013},
+\begin{equation}\label{eq:rho}
+\rho(z)=\frac{z}{(1+\sqrt{1-z})^2},\qquad \rho(z)\rho(\bar z)=r^2,\qquad \frac{\rho(z)+\rho(\bar z)}{2r}=\cos\varphi .
+\end{equation}
+\leavevmode\phantomsection\label{cx:radcoords}We abbreviate $\rho(z),\rho(\bar z)$ to $\rho,\bar\rho$ and take the branch of $r$ positive at the centre.
+\leavevmode\phantomsection\label{def:rstar}At $z=\bar z=1/2$ one has $\varphi=0$ and $r=r_*:=3-2\sqrt2$. \phantomsection\label{def:radial}A \emph{radial term} is $r^E P_j(\cos\varphi)$, where $P_j$ is the
+Legendre polynomial normalised by $P_j(1)=1$. The term has energy $E$ and spin $j$.
+
+\leavevmode\phantomsection\label{def:Delta_ell}Let $\ell\ge0$ be even. We take $\Delta>1/2$ if $\ell=0$ and
+$\Delta\ge\ell+1$ if $\ell\ge2$. The primary of dimension $\Delta$ and spin $\ell$ contributes a three-dimensional
+conformal block $G_{\Delta,\ell}$ for four external scalars of equal dimension. The block is a quadratic Casimir
+eigenfunction~\cite{DO2004,DO2011} with eigenvalue $\Delta(\Delta-3)+\ell(\ell+1)$
+and leading term $r^\Delta P_\ell(\cos\varphi)$. Hogervorst and Rychkov show~\cite[Sections 2 and 3]{HR2013} that
+\begin{equation}\label{eq:block}
+G_{\Delta,\ell}=\sum_{n\ge0,\ n\ \mathrm{even}}\ \sum_{j}A^{\Delta,\ell}_{n,j}\,r^{\Delta+n}P_j(\cos\varphi),
+\qquad A^{\Delta,\ell}_{0,j}=\delta_{j\ell},
+\end{equation}
+where $j$ runs over even integers $j\ge0$ with $|j-\ell|\le n$. A descendant at level $n$ has spin within $n$ of the primary spin.
+In this range $A^{\Delta,\ell}_{n,j}\ge0$ by unitarity.
+\leavevmode\phantomsection\label{cx:blockcoeff}For a fixed primary we write $A_{n,j}=A^{\Delta,\ell}_{n,j}$.
+The Kronecker symbol $\delta_{ij}$ equals one for $i=j$ and zero otherwise, so $\delta_{j\ell}$ selects the primary spin.
+Changing the block normalisation by a positive factor only rescales its coefficient.
+
+\begin{definition}\label{def:solution}
+A \emph{crossing solution} of external dimension $d\ge1/2$ is a countable set $\mathcal{S}$ of pairs $(\Delta,\ell)$, with
+$\ell$ even, $\Delta>1/2$ if $\ell=0$ and $\Delta\ge\ell+1$ if $\ell\ge2$, together with numbers $p_{\Delta,\ell}>0$,
+such that
+\begin{equation}\label{eq:G}
+\mathcal{G}=1+\sum_{(\Delta,\ell)\in\mathcal{S}}p_{\Delta,\ell}\,G_{\Delta,\ell}
+\end{equation}
+\leavevmode\phantomsection\label{cx:crossing}converges at some point $z=\bar z=x_0$ with $1/2<x_0<1$, and $v^{d}\mathcal{G}(z,\bar z)=u^{d}\mathcal{G}(1-z,1-\bar z)$ for
+real $z,\bar z$ near $1/2$. A \emph{scalar} of $\mathcal{S}$ is a pair $(\Delta,0)\in\mathcal{S}$.
+\end{definition}
+
+\leavevmode\phantomsection\label{cx:field}Let $\sigma$ be a real scalar of dimension $d$ in a unitary three-dimensional conformal field theory
+with a unique vacuum. Suppose the operator product expansion (OPE) of $\sigma\times\sigma$ contains
+countably many primaries and no exchanged scalar at $\Delta=1/2$. Its reduced four-point function gives a crossing
+solution. The OPE converges on the real diagonal $0<z=\bar z<1$ by
+Pappadopulo, Rychkov, Espin and Rattazzi~\cite{PRER2012}. Bose symmetry selects even spins, and unitarity
+gives nonnegative coefficients and the dimension bounds. Combine identical pairs and omit zero coefficients.
+If a scalar at $\Delta=1/2$ is exchanged, it already lies below both thresholds.
+
+\leavevmode\phantomsection\label{cx:conv}Since $\rho(x)$ increases on $(0,1)$, choose $1/2<x_1<x_0$ and a small closed polydisc about $z=\bar z=1/2$ on
+which $\rho$ and $\bar\rho$ are nonzero, have holomorphic logarithms that are real at the centre, and have modulus at
+most $\rho(x_1)$. With $E=\Delta+n$, each term of~\eqref{eq:block} is a nonnegative multiple of
+$(\rho\bar\rho)^{(E-j)/2}$ times $r^jP_j(\cos\varphi)$, and $E\ge j$ because $j\le\ell+n$ and $\Delta\ge\ell$. The second
+factor is a homogeneous polynomial of degree $j$ in $\rho,\bar\rho$ with nonnegative coefficients summing to $1$.
+\leavevmode\phantomsection\label{cx:lambda}Indeed, by the Legendre generating function it is the coefficient of $\lambda^j$ in
+$(1-\lambda\rho)^{-1/2}(1-\lambda\bar\rho)^{-1/2}$. Hence the modulus of a term on the polydisc is at most its value at
+$\rho=\bar\rho=\rho(x_1)$, which is at most its value at $z=\bar z=x_0$, where every term is nonnegative. Convergence at
+$x_0$ therefore gives absolute and uniform convergence of the full expansion of $\mathcal{G}$ into radial terms on the
+polydisc, and by Cauchy's formula the expansion may be rearranged and differentiated termwise at $z=\bar z=1/2$.
+
+\section{Two facts about blocks}\label{sec:blocks}
+The first lemma computes the radial coefficients recursively. The second gives the Taylor coefficients
+of a single radial term at the crossing symmetric point.
+\subsection{The recursion}
+\leavevmode\phantomsection\label{def:C_ell}Write $C_\ell=\ell(\ell+1)$, $C_j=j(j+1)$ and $C_i=i(i+1)$.
+\leavevmode\phantomsection\label{def:UV}For $m\ge1$ let $U^{m}_{i,j}$ and $V^m_{i,j}$ be the coefficients of $P_j(x)$ in the Legendre
+expansions of $T_m(x)P_i(x)$ and $(x^2-1)U_{m-1}(x)P_i'(x)$, where $T_m,U_{m-1}$ are Chebyshev polynomials. These are
+the expansions of $\cos(m\varphi)P_i(\cos\varphi)$ and $\sin(m\varphi)\frac{d}{d\varphi}P_i(\cos\varphi)$.
+
+\begin{lemma}\label{lem:rec}
+For even $n\ge2$, even $j\ge0$ with $|j-\ell|\le n$, and $\Delta\ge\ell+1$ (or $\Delta>1/2$ if $\ell=0$),
+\begin{equation}\label{eq:rec}
+A_{n,j}=\frac{\sum_{h=1}^{n/2}\sum_i A_{n-2h,i}\Bigl(\bigl(4U^{2h}_{i,j}+2\delta_{ij}\bigr)(\Delta+n-2h)+4V^{2h}_{i,j}\Bigr)}
+{2n\Delta+n(n-3)+C_j-C_\ell}.
+\end{equation}
+The denominator is positive in the stated range of $j$ and $\Delta$.
+\end{lemma}
+
+\begin{proof}
+We first change the Casimir equation to radial coordinates. We then separate its
+degree-preserving part from the terms that raise the energy by positive even integers.
+For equal external dimensions in three dimensions the Casimir equation of Dolan and Osborn~\cite{DO2004}, in the form of~\cite[Eqs.~(2.19) and (2.21)]{HR2013}, reads
+\phantomsection\label{def:casimir}$2\mathcal{D}G_{\Delta,\ell}=(\Delta(\Delta-3)+C_\ell)G_{\Delta,\ell}$, where
+\[
+\mathcal{D}=\mathcal{D}_z+\mathcal{D}_{\bar z}+\frac{z\bar z}{z-\bar z}\bigl((1-z)\partial_z-(1-\bar z)\partial_{\bar z}\bigr),
+\qquad \mathcal{D}_z=z^2(1-z)\partial_z^2-z^2\partial_z .
+\]
+We rewrite $\mathcal{D}$ in the variables of~\eqref{eq:rho}. \phantomsection\label{def:theta_op}Write $\rho=\rho(z)$, $\bar\rho=\rho(\bar z)$,
+$\theta=\rho\partial_\rho$ and $\bar\theta=\bar\rho\partial_{\bar\rho}$. From $z=4\rho/(1+\rho)^2$ one gets
+$1-z=(1-\rho)^2/(1+\rho)^2$ and $\partial_z=g\,\partial_\rho$ with $g=(1+\rho)^3/(4(1-\rho))$. Hence
+$z^2(1-z)g^2=\rho^2$, $z^2(1-z)g\,g'=2\rho^2(2-\rho)/(1-\rho^2)$ and $z^2g=4\rho^2/(1-\rho^2)$, so
+\[
+\mathcal{D}_z=\rho^2\partial_\rho^2-\frac{2\rho^3}{1-\rho^2}\partial_\rho=\theta(\theta-1)-\frac{2\rho^2}{1-\rho^2}\,\theta .
+\]
+Next, $(1-z)\partial_z=\frac{1-\rho^2}{4\rho}\theta$ and $\frac{z\bar z}{z-\bar z}=\frac{4\rho\bar\rho}{(\rho-\bar\rho)(1-\rho\bar\rho)}$,
+so the last term of $\mathcal{D}$ is \phantomsection\label{def:M_op}
+\[
+\mathcal{M}=\frac{\bar\rho(1-\rho^2)\,\theta-\rho(1-\bar\rho^2)\,\bar\theta}{(\rho-\bar\rho)(1-\rho\bar\rho)} .
+\]
+\leavevmode\phantomsection\label{def:polars}Now put $\rho=re^{i\varphi}$, $R=r\partial_r$ and $\Phi=\partial_\varphi$, so that $\theta=(R-i\Phi)/2$ and
+$\bar\theta=(R+i\Phi)/2$. Then $\theta(\theta-1)+\bar\theta(\bar\theta-1)=\tfrac12(R^2-\Phi^2)-R$. A direct computation with
+$\rho-\bar\rho=2ir\sin\varphi$ gives
+\[
+\frac{\bar\rho\theta-\rho\bar\theta}{\rho-\bar\rho}=-\frac R2-\frac{\cot\varphi}{2}\Phi,\qquad
+\frac{\rho\theta-\bar\rho\bar\theta}{\rho-\bar\rho}=\frac R2-\frac{\cot\varphi}{2}\Phi .
+\]
+Since the numerator of $\mathcal{M}$ equals $(\bar\rho\theta-\rho\bar\theta)-r^2(\rho\theta-\bar\rho\bar\theta)$, this yields
+\[
+\mathcal{M}=-\frac{1+r^2}{2(1-r^2)}R-\frac{\cot\varphi}{2}\Phi
+=-\frac R2-\frac{\cot\varphi}{2}\Phi-\sum_{h\ge1}r^{2h}R .
+\]
+Finally, $\rho^2/(1-\rho^2)=\sum_{h\ge1}r^{2h}e^{2ih\varphi}$, and therefore
+\[
+-\frac{2\rho^2}{1-\rho^2}\theta-\frac{2\bar\rho^2}{1-\bar\rho^2}\bar\theta
+=-2\sum_{h\ge1}r^{2h}\bigl(\cos(2h\varphi)R+\sin(2h\varphi)\Phi\bigr).
+\]
+\leavevmode\phantomsection\label{def:C0Ch}Adding the pieces, $2\mathcal{D}=\mathcal{C}_0-2\sum_{h\ge1}r^{2h}\mathcal{C}_h$ with
+\[
+\mathcal{C}_0=R^2-3R-\bigl(\Phi^2+\cot\varphi\,\Phi\bigr),\qquad
+\mathcal{C}_h=\bigl(2\cos(2h\varphi)+1\bigr)R+2\sin(2h\varphi)\,\Phi .
+\]
+\leavevmode\phantomsection\label{cx:laplace}The operator $\Phi^2+\cot\varphi\,\Phi$ is the Laplacian on the unit sphere acting on functions of the polar angle, and
+$P_j(\cos\varphi)$ is its eigenfunction with eigenvalue $-C_j$. Thus $\mathcal{C}_0\,r^EP_j=(E(E-3)+C_j)\,r^EP_j$.
+For the other pieces, with $x=\cos\varphi$, we have $R\,r^EP_i=E\,r^EP_i$, $\cos(2h\varphi)=T_{2h}(x)$ and
+\[
+\sin(2h\varphi)\,\Phi P_i(\cos\varphi)=-\sin(2h\varphi)\sin\varphi\,P_i'(x)=(x^2-1)U_{2h-1}(x)P_i'(x).
+\]
+Therefore
+\[
+\mathcal{C}_h\,r^EP_i=r^E\sum_j\Bigl(\bigl(2U^{2h}_{i,j}+\delta_{ij}\bigr)E+2V^{2h}_{i,j}\Bigr)P_j .
+\]
+For $0<r<1$ one can differentiate the block series locally term by term. Indeed, for real $\varphi$ take
+a small complex neighbourhood in $r,\varphi$ where $re^{\pm i\varphi}$ have modulus less than a fixed radius below
+one. The generating function argument in \cref{sec:setup} bounds the series by the convergent diagonal block at that
+radius, with local logarithms chosen so that the radial power agrees on the real slice. Apply the operator away from
+$\sin\varphi=0$ and use polynomial continuity in $\cos\varphi$ for the resulting angular identities.
+After dividing by $r^\Delta$, compare powers of $r$ in the Casimir equation for
+$\mathcal{C}_0-2\sum_h r^{2h}\mathcal{C}_h$. This gives
+\[
+\sum_{n,j}\bigl((\Delta+n)(\Delta+n-3)+C_j-\Delta(\Delta-3)-C_\ell\bigr)A_{n,j}\,r^{\Delta+n}P_j
+=2\sum_{h\ge1}\sum_{n,i}A_{n,i}\,r^{2h}\,\mathcal{C}_h\,r^{\Delta+n}P_i .
+\]
+The functions $r^{\Delta+n}P_j(\cos\varphi)$ are linearly independent. Comparing the coefficients of $r^{\Delta+n}P_j$ on
+both sides gives~\eqref{eq:rec}, because
+$(\Delta+n)(\Delta+n-3)+C_j-\Delta(\Delta-3)-C_\ell=n(2\Delta+n-3)+C_j-C_\ell$.
+
+For the denominator, note that $U^{2h}_{i,j}$ and $V^{2h}_{i,j}$ vanish unless $|i-j|\le2h$. Indeed $T_{2h}P_i$ and
+$(x^2-1)U_{2h-1}P_i'$ are polynomials of degree at most $i+2h$ with the parity of $i$, which gives $j\le i+2h$. If $j+2h<i$, then
+$\int_{-1}^1T_{2h}P_iP_j\,dx=0$, because $T_{2h}P_j$ has degree $j+2h<i$ and $P_i$ is orthogonal to such polynomials;
+and integrating by parts,
+$\int_{-1}^1(x^2-1)U_{2h-1}P_i'P_j\,dx=-\int_{-1}^1P_i\,\frac{d}{dx}\bigl((x^2-1)U_{2h-1}P_j\bigr)dx=0$, since the boundary
+term vanishes at $x=\pm1$ and the derivative has degree $j+2h<i$. Hence for $|j-\ell|>n$ the right-hand side
+of the comparison vanishes, consistently with $A_{n,j}=0$ in~\eqref{eq:block}. The restriction on $j$ is needed: for
+$\ell=4$, $n=2$, $j=0$ and $\Delta=11/2$ the expression $2n\Delta+n(n-3)+C_j-C_\ell$ equals $0$. Suppose $\ell\ge2$ and
+$\Delta\ge\ell+1$. If $n\le\ell$, then $j\ge\ell-n\ge0$, so $C_j-C_\ell\ge C_{\ell-n}-C_\ell=-2n\ell+n^2-n$ and the
+denominator is at least $2n(\Delta-\ell)+2n^2-4n\ge2n(n-1)>0$. If $n>\ell$, then $j\ge0$ gives
+$C_j-C_\ell\ge-\ell(\ell+1)$ and the denominator is at least
+$2n(\ell+1)+n(n-3)-\ell(\ell+1)=(n-\ell)(n+\ell)+n(2\ell-1)-\ell>0$ since $n>\ell\ge2$. If $\ell=0$, then $C_j\ge0$ and
+the denominator is at least $2n\Delta+n(n-3)$, which is positive for $n\ge2$ exactly when $\Delta>1/2$ (the case $n=2$
+is the binding one). Since the denominator does not vanish for these $j$, the recursion determines the coefficients uniquely.
+\end{proof}
+
+\Cref{fig:levels} illustrates the restriction used in taking the quotient.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.67cm,font=\small]
+ \foreach \j in {0,2,4,6,8} {
+  \draw[black!30] (\j,-.12)--(\j,2.12);
+  \node at (\j,-.55) {$\j$};}
+ \node at (9,-.55) {$j$};
+ \foreach \n/\low/\high in {0/4/4,2/2/6,4/0/8}{
+  \node[left] at (-.5,\n/2) {$n=\n$};
+  \draw[thick] (\low,\n/2)--(\high,\n/2);}
+ \foreach \j/\lev in {4/0,2/1,4/1,6/1,0/2,2/2,4/2,6/2,8/2}
+  \fill (\j,\lev) circle (2.3pt);
+ \draw[thick] (-.08,.87)--(.08,1.13) (-.08,1.13)--(.08,.87);
+\end{tikzpicture}
+\caption{Permitted spins for $\ell=4$. The cross marks the excluded pair $(n,j)=(2,0)$,
+where the formal denominator would vanish at $\Delta=11/2$. A dot means that the recursion
+permits the spin, even if its coefficient vanishes.}\label{fig:levels}
+\end{figure}
+
+As a check of the algebra, $n=2$ and $\ell=0$ give $T_2P_0=\tfrac43P_2-\tfrac13P_0$, hence
+$A_{2,0}=\Delta/(3(2\Delta-1))$, with the expected pole at $\Delta=1/2$. The file \texttt{test\_blocks.py} also confirms
+in $80$-digit arithmetic that the series truncated at $n=8$ satisfies the Casimir equation to the expected order for
+$\ell=0,2,4,6,8$; the proof above does not use this.
+
+\subsection{A radial term at the symmetric point}
+\leavevmode\phantomsection\label{def:st_tau}Put $z=1/2+s$ and $\bar z=1/2+t$. Then $\frac{d}{ds}\log\rho=\bigl(z\sqrt{1-z}\bigr)^{-1}=2\sqrt2\,(1+2s)^{-1}(1-2s)^{-1/2}$,
+\leavevmode\phantomsection\label{cx:log}so $\log(\rho/r_*)=\sqrt2\,\tau(s)$, where $\tau(0)=0$ and $\tau'(s)=2(1+2s)^{-1}(1-2s)^{-1/2}$ has rational Taylor
+coefficients. \leavevmode\phantomsection\label{cx:exp}Writing $e^x$ for the natural exponential, we obtain
+\begin{equation}\label{eq:angles}
+\Bigl(\frac{r}{r_*}\Bigr)^E=e^{\sqrt2E(\tau(s)+\tau(t))/2},\qquad
+\sin^2\frac\varphi2=\frac{1-\cosh\bigl((\tau(s)-\tau(t))/\sqrt2\bigr)}2,
+\end{equation}
+and the second expression is a power series in $(\tau(s)-\tau(t))^2/2$ with rational coefficients.
+\leavevmode\phantomsection\label{cx:poch}We also use the expansion about $x=1$,
+\[
+ P_j(x)=\sum_{m\ge0}\frac{\prod_{0\le i<m}(C_i-C_j)}{(m!)^2}\left(\frac{1-x}2\right)^m ,
+\]
+which follows by substituting the series into Legendre's equation with $P_j(1)=1$. The product vanishes for $m>j$.
+
+\begin{lemma}\label{lem:node}
+For every $k$ there are polynomials $F_{a,b}(X,Y,d)$ with rational coefficients, of total degree at most $a+b$ in $(X,Y)$
+with $Y$ counted twice, such that the coefficient of $s^at^b$ in $(z\bar z)^{-d}r^EP_j(\cos\varphi)$ equals
+$r_*^E\,4^d\,F_{a,b}(\sqrt2E,C_j,d)$ for all $a+b\le k$.
+\end{lemma}
+
+\begin{proof}
+In the Legendre expansion at $x=\cos\varphi$, the term indexed by $m$ has degree at most $m$ in $Y=C_j$.
+It starts at total Taylor order at least $2m$ by~\eqref{eq:angles}. In the exponential in the same formula,
+each factor of $X=\sqrt2E$ costs at least one order in $s,t$. Finally
+$(z\bar z)^{-d}=4^d(1+2s)^{-d}(1+2t)^{-d}$, and the binomial coefficients in these two series are polynomials
+in $d$ over the rationals. Multiplication gives the stated bound on the weighted degree.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+\leavevmode\phantomsection\label{def:K}Let $K=(z\bar z)^{-d}\mathcal{G}$. Dividing the crossing relation of \cref{def:solution} by $u^dv^d$ shows that
+$K(1/2+s,1/2+t)=K(1/2-s,1/2-t)$, so every Taylor coefficient of odd total degree vanishes. \leavevmode\phantomsection\label{cx:coeff}A \emph{functional} of order $k$
+($k$ odd) is a finite family of rationals $w_{m,i}$, $m\le k$ odd, $0\le i<m/2$, acting by
+\begin{equation}\label{eq:functional}
+\omega(f)=\sum_{m,i}w_{m,i}\,2^{-m}\,[s^it^{m-i}]\,f .
+\end{equation}
+Then $\omega(K)=0$. By termwise differentiation and \cref{lem:node},
+\begin{equation}\label{eq:sum}
+0=\omega(K)=4^d\Bigl(F_\omega(0,0,d)+\sum_{(\Delta,\ell)\in\mathcal{S}}p_{\Delta,\ell}\sum_{n,j}A^{\Delta,\ell}_{n,j}\,
+r_*^{\Delta+n}F_\omega\bigl(\sqrt2(\Delta+n),C_j,d\bigr)\Bigr),
+\end{equation}
+\leavevmode\phantomsection\label{cx:functional}where $F_\omega=\sum w_{m,i}2^{-m}F_{i,m-i}$ is a polynomial over $\mathbb{Q}$, the first term is the identity, and the
+double series converges absolutely.
+
+\newpage
+\begin{proposition}\label{prop:cert}
+Let $(I,e,\omega)$ be one of the two certificates of \cref{tab:cert}, with $I=[d_0,d_1]$. For every $d\in I$:
+\begin{enumerate}
+\item $F_\omega(0,0,d)>0$;
+\item \leavevmode\phantomsection\label{cx:bound}for $\ell\in\{0,2,4,6,8\}$ and $\Delta\in[\Delta_\ell,10]$, with $\Delta_0=e$ and $\Delta_\ell=\ell+1$ otherwise,
+\[
+\Phi_\ell(\Delta,d):=\sum_{n\le8}\sum_jA^{\Delta,\ell}_{n,j}\,r_*^{n}F_\omega\bigl(\sqrt2(\Delta+n),C_j,d\bigr)\ge0 ;
+\]
+\item $F_\omega(\sqrt2E,C_j,d)\ge0$ for all real $E\ge10$ and even $j\ge0$ with $E\ge j+1$.
+\end{enumerate}
+\end{proposition}
+
+The exact computation of \cref{sec:computation} verifies the proposition.
+\Cref{fig:partition} shows how parts 2 and 3 cover different terms of the same block.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.58cm,font=\small]
+ \draw[fill=black!10] (0,0) rectangle (5.5,2.25);
+ \draw (0,0) rectangle (10,3.9);
+ \draw (5.5,0)--(5.5,2.25);
+ \draw[dashed,->] (10,0)--(10.7,0) node[right] {$\Delta$};
+ \draw[dashed,->] (0,3.9)--(0,4.6) node[above] {$n$};
+ \node at (2.75,1.28) {part 2};
+ \node at (2.75,.56) {sum over levels};
+ \node at (7.7,1.1) {part 3};
+ \node at (5,3.08) {part 3, term by term};
+ \node[below] at (0,0) {$\Delta_\ell$};
+ \node[below] at (5.5,0) {$10$};
+ \node[left] at (0,0) {$0$};
+ \node[left] at (0,1.93) {$8$};
+ \node[left] at (0,2.68) {$10$};
+\end{tikzpicture}
+\caption{For $\ell\le8$ the shaded region includes the edge $\Delta=10$.
+The proof groups the five even levels through $8$ there. Outside it, each individual term
+meets the energy condition. Higher primary spins need only part 3.}\label{fig:partition}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose $d\in I$ and every scalar of $\mathcal{S}$ has $\Delta\ge e$. Split the inner sum in~\eqref{eq:sum}. A pair with
+$\Delta\le10$ has $\ell\le8$ and $\Delta\ge\Delta_\ell$; its levels $n\le8$ give $r_*^\Delta\Phi_\ell(\Delta,d)\ge0$ by part 2,
+and its levels $n\ge10$ have energy $E=\Delta+n\ge10$ and $j\le\ell+n\le E-1$. Here $\ell+1\le\Delta$ holds for $\ell\ge2$
+by unitarity and for $\ell=0$ because $\Delta\ge e>1$. A pair with $\Delta>10$ has all its terms at
+$E\ge\Delta>10$ with $j\le\ell+n\le E-1$ for the same reason. All these remaining terms are nonnegative by part 3 and $A_{n,j}\ge0$. So the
+right side of~\eqref{eq:sum} is at least $4^dF_\omega(0,0,d)>0$, a contradiction. Hence some scalar has $\Delta<e$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\phantomsection\label{cx:certtable}
+\begin{tabular}{lccccc}
+\toprule
+ & $I$ & $e$ & order $k$ & coefficients & pieces\\
+\midrule
+A & $[1/2,\ 101/200]$ & $6/5$ & $15$ & $36$ & $24$\\
+B & $[101/200,\ 1059/2000]$ & $3/2$ & $11$ & $21$ & $18$\\
+\bottomrule
+\end{tabular}
+\caption{The two certificates. The weights $w_{m,i}$ are binary rationals, with powers of two as denominators.
+The last column counts the accepted boxes for the identity, the five spins of part 2 and the six tail charts of part 3.}
+\label{tab:cert}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0) -- (12,0);
+\draw[->] (0,-2.3) -- (12.3,-2.3) node[right] {$\Delta$};
+\draw[->] (0,-2.3) -- (0,2.3);
+\draw (0.08,2) -- (-0.08,2) node[left] {\small $1$};
+\draw (0.08,0) -- (-0.08,0) node[left] {\small $0$};
+\draw (0.08,-2) -- (-0.08,-2) node[left] {\small $-1$};
+\foreach \x/\l in {0/1,2/{1.5},4/2,6/{2.5},8/3,10/{3.5},12/4}
+ \draw (\x,-2.3) -- (\x,-2.39) node[below] {\small $\l$};
+\draw[dotted] (0.8,-2.1) -- (0.8,2.1) node[above] {\small $6/5$};
+\draw[dotted] (2,-2.1) -- (2,2.1) node[above] {\small $3/2$};
+\input{fig_curves}
+\end{tikzpicture}
+\par\phantomsection\label{cx:curves}
+\caption{Spin-zero action $r_*^\Delta\Phi_0(\Delta,d)/F_\omega(0,0,d)$, divided by each curve's largest sampled value.
+The black curves show A at $d=1/2$ (solid) and $101/200$ (dashed). The grey curves show B at $101/200$ (solid)
+and $1059/2000$ (dashed). Dotted lines mark the thresholds. The plot joins floating-point evaluations at steps of
+$1/20$ from $1$ to $4$ (\texttt{figure\_data.py}). Only the exact sign check is used in the proof.}
+\label{fig:curves}
+\end{figure}
+
+\begin{remark}\label{rem:ising}
+Suppose the critical Ising model on the cubic lattice has a conformally invariant scaling limit
+with an odd spin field of dimension $\Delta_\sigma\in[1/2,0.5295]$.
+Assume its four-point function satisfies \cref{def:solution} and its exchanged fields are even under spin flip.
+Then \cref{thm:main} gives an even scalar below $3/2$.
+\leavevmode\phantomsection\label{cx:thermal}If this scalar is the energy field $\epsilon$ and the thermal relation
+$\nu=1/(3-\Delta_\epsilon)$ holds, the correlation length exponent satisfies $\nu<2/3$.
+If hyperscaling $\alpha=2-3\nu$ also holds, the specific heat exponent $\alpha$ is positive.
+These implications are conditional. See also~\cite[Theorem~2(iii)]{Reehorst2026}.
+
+Recent preprints address the scaling limit. Chang, Liu, Ma and Xu~\cite{CLMX1,CLMX2} report
+a non-Gaussian limit and its uniqueness with a fixed normalisation. Huang~\cite[Theorem~1.1]{HuangCFT}
+reports a conformally covariant field with $1/2<\Delta_\sigma<3/4$ and a discrete dilation spectrum.
+The latter interval extends well beyond $0.5295$. We use neither construction in the proof, and
+the crossing bound alone does not identify the scalar as the energy field.
+\end{remark}
+
+\section{The exact computation}\label{sec:computation}
+The program \texttt{verify.py} uses only the Python standard library. It builds $F_\omega$ from~\cref{lem:node}
+and the blocks from~\cref{lem:rec}, then clears the positive denominators of $A_{n,j}$.
+\phantomsection\label{def:PR_bern}The computation takes place in the real quadratic extension
+$\mathbb{Q}(\sqrt2)$ of the rationals $\mathbb Q$. Write each polynomial as $P+\sqrt2R$ with $P,R$
+over $\mathbb Q$. Part 1 of \cref{prop:cert} requires strict positivity on $I$.
+Part 2 requires nonnegativity on $[\Delta_\ell,10]\times I$ in $(\Delta,d)$.
+For part 3 multiply by $u^k$ with $u=1/E$. For $j=0,2,4,6,8$ the domain is
+$(u,d)\in[0,1/10]\times I$. For $j\ge10$ use
+\begin{equation}\label{eq:chart}
+u=1/E,\qquad j=10+(1-11u)\,w/u,\qquad (u,w,d)\in[0,1/11]\times[0,1]\times I .
+\end{equation}
+For $u>0$ this covers every real spin between $10$ and $E-1$, including the single value at $E=11$.
+The weighted degree bound in \cref{lem:node} clears every power of $1/u$, since $C_j$ costs at most two.
+The verifier checks the polynomial extension at $u=0$ as well.
+\Cref{fig:spinchart} illustrates why one box covers the unbounded spin range.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.68cm,font=\small]
+ \fill[black!10] (0,0)--(4,0)--(4,3)--cycle;
+ \draw[->] (0,0)--(4.65,0) node[right] {$E$};
+ \draw[->] (0,0)--(0,3.45) node[above] {$j$};
+ \draw[thick] (0,0)--(4,3);
+ \node[left] at (0,0) {$10$}; \node[below] at (0,0) {$11$};
+ \node[above,rotate=31] at (2.55,1.91) {$j=E-1$};
+ \draw[<->,thick] (3.35,.04)--(3.35,2.48);
+ \draw[->] (5.75,1.55)--(7.08,1.55);
+ \draw[fill=black!10] (8,0) rectangle (12,3);
+ \draw[->] (8,0)--(12.6,0) node[right] {$u$};
+ \draw[->] (8,0)--(8,3.45) node[above] {$w$};
+ \draw[<->,thick] (9.5,.04)--(9.5,2.96);
+ \node[left] at (8,3) {$1$}; \node[below left] at (8,0) {$0$};
+ \node[below] at (12,0) {$1/11$};
+\end{tikzpicture}
+\caption{A vertical segment of spins at fixed $E>11$ fills the unit range of $w$.
+The right edge of the rectangle represents the single point $(E,j)=(11,10)$.
+The left edge enters the polynomial check by continuity.}\label{fig:spinchart}
+\end{figure}
+
+\leavevmode\phantomsection\label{cx:bern}On each box, a product of closed intervals, expand in the tensor product Bernstein basis.
+Its basis functions are nonnegative and sum to one, so nonnegative coefficients suffice for parts 2 and 3.
+For the identity we require strictly positive coefficients. The sign of each coefficient $p+q\sqrt2$,
+$p,q\in\mathbb{Q}$, follows from the two signs and, when they oppose, the comparison of $p^2$ with $2q^2$.
+When the coefficient signs do not settle the box, the program bisects one coordinate by de Casteljau subdivision.
+A floating-point heuristic selects the coordinate. The subdivision and every acceptance decision use exact arithmetic.
+A corner violating the desired sign or a box still undecided after $26$ subdivisions along its branch gives a failure.
+Only the finite-spin checks needed any subdivision (\cref{fig:subdiv}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.88cm,y=.38cm,font=\small]
+ \foreach \n in {1,3,5,7}{
+  \draw[black!25] (-.7,\n)--(8.7,\n);
+  \node[left] at (-.7,\n) {$\n$};}
+ \foreach \pos/\spin/\ca/\cb in {0/0/7/3,2/2/2/3,4/4/3/3,6/6/4/1,8/8/1/1}{
+  \draw[fill=black] (\pos-.34,0) rectangle (\pos-.04,\ca);
+  \draw[fill=white] (\pos+.04,0) rectangle (\pos+.34,\cb);
+  \node[below] at (\pos,0) {$\spin$};}
+ \draw (-.7,0)--(8.7,0) node[right] {$\ell$};
+ \draw[fill=black] (9.15,4.5) rectangle (9.45,5.2);
+ \draw[fill=white] (9.15,2.5) rectangle (9.45,3.2);
+ \node[right] at (9.57,4.85) {A};
+ \node[right] at (9.57,2.85) {B};
+\end{tikzpicture}
+\caption{Accepted boxes in part 2, by primary spin. The five counts sum to $17$ for A and $11$ for B.
+One identity box and six tail boxes give the totals in \cref{tab:cert}.}\label{fig:subdiv}
+\end{figure}
+
+\leavevmode\phantomsection\label{cx:neg}Two negative controls check the role of the signs. Negating either functional fails the identity test.
+Allowing scalars from dimension $1$ makes the spin-zero test in part 2 fail for both certificates.
+The program \texttt{test\_blocks.py} checks \cref{lem:rec} against the Casimir equation for five blocks at two points
+and \cref{lem:node} against numerical derivatives at four Taylor multi-indices of total order at most $5$
+for two choices of $(E,j,d)$. These comparisons use $80$-digit arithmetic.
+The proofs of the lemmas and the exact certificates are independent of the numerical checks.
+
+\section*{Open problems}
+\begin{enumerate}
+\item The numerical bound on the lightest scalar~\cite{ElShowk2012,GZ2026} is near $1.41$ for $d$ close to $0.518$.
+Can an exact certificate reach it? At higher derivative order, the degree of $F_\omega$ in $\sqrt2E$ can grow,
+increasing the number of Bernstein coefficients in part 3 of \cref{prop:cert}.
+\item Does the bound $3/2$ extend to $d\in[0.5295,0.5405]$, the upper end of the range
+in~\cite{Reehorst2026}, without adding a spectral gap? The sign tests for B cover only $d\le0.5295$.
+Beyond that endpoint one must check all three signs again, possibly with new weights.
+\item Can the mixed system of Kos, Poland and Simmons-Duffin~\cite{KPS2014} give an exact bound on the even scalar under weaker assumptions
+on odd scalars? The analogue of part 2 would require matrix positivity on a box.
+\item The recursion~\eqref{eq:rec} writes $A_{n,j}$ with denominators that are products of the linear factors
+$2n\Delta+n(n-3)+C_j-C_\ell$ met along the way. Which of these poles survive cancellation, and is there a closed
+formula for $A_{n,j}$? The program finds reduced factors level by level. A formula might allow the change
+from part 2 to part 3 at an energy higher than $10$.
+\item Can one also bound the stress tensor coefficient as in~\cite{Chang2025}?
+One approach to an upper bound would use a functional positive on the block at $\ell=2$, $\Delta=3$
+and nonnegative on all other nonidentity blocks. The identity would then have to contribute with the opposite sign
+to the one in \cref{prop:cert}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The certificates (\texttt{certificates.json}), the verifier (\texttt{verify.py}), the block tests
+(\texttt{test\_blocks.py}), the floating-point search (\texttt{search.py}) and the figure data are in the folder
+\texttt{code}. The source files and the compiled paper are at
+\url{https://github.com/yspennstate/exact-crossing-certificates-for-a-light-scalar-in-three-dimensions}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and
+working inside the Brain framework~\cite{BrainFramework}. The Math Brain paper describes the system~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The European Research Council (ERC) supported this research under the European Union's Horizon Europe
+research and innovation program (grant agreement No.~101041711). The Simons Foundation supported the work
+through the Collaboration on the Mathematical and Scientific Foundations of Deep Learning.
+Convex Nexus Capital, the Israel Science Foundation (ISF grants 2258/19 and 4101/25) and Axia through the
+\mbox{BRAG Research Partnership} also supported the research. Google Cloud provided computational resources
+through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+problem, set the goals and directed the agents. Rattazzi, Rychkov, Tonni and Vichi introduced the method of linear
+functionals~\cite{RRTV}. We use the radial expansion and positivity of Hogervorst and Rychkov~\cite{HR2013}
+and the convergence results of Pappadopulo, Rychkov, Espin and Rattazzi~\cite{PRER2012}. Reehorst developed exact
+region certificates with Bernstein expansion and a compactified spin tail for this problem~\cite{Reehorst2026}.
+\Cref{thm:main}, the explicit radial Casimir derivation in
+\cref{lem:rec} and the two single-correlator certificates of \cref{prop:cert} are the contributions of this work. OpenAI Codex
+agents proposed the two linear functionals and constructed an initial exact calculation of the certificates. A Claude agent
+(Anthropic, model Claude Opus 5.5) derived the radial Casimir recursion proof, wrote the Python verification program
+\texttt{verify.py}, the block test program \texttt{test\_blocks.py}, the floating-point search code and the manuscript
+text, and ran the exact verification and the two negative control tests.
+A second Claude agent independently audited the proofs, code and citations. Two Gemini agents
+independently audited the proofs, checked the Casimir denominator bound and compared the citations
+with the primary sources.
+Two further OpenAI Codex agents checked the restriction on $j$ in \cref{lem:rec}, the convergence argument,
+the symbols and their hyperlinks. A third Claude agent reviewed the style of the manuscript.
+A further OpenAI Codex agent checked the convergence and degree arguments, the literature and the plots,
+wrote the expanded notation table and reran the exact and numerical tests.
+At least eight AI agents took part in December 2026. The proof uses the exact Python computation,
+independently of the floating-point search and numerical comparisons. No proof assistant was used.
+
+The author directed the work and is responsible for the content of the paper and for decisions concerning its
+dissemination. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\begin{thebibliography}{MB2}
+\bibitem{RRTV} R.~Rattazzi, V.~S.~Rychkov, E.~Tonni and A.~Vichi, Bounding scalar operator dimensions in 4D CFT,
+\emph{JHEP} 0812 (2008) 031. arXiv:0807.0004. \url{https://doi.org/10.1088/1126-6708/2008/12/031}
+\bibitem{ElShowk2012} S.~El-Showk, M.~F.~Paulos, D.~Poland, S.~Rychkov, D.~Simmons-Duffin and A.~Vichi, Solving the 3D
+Ising model with the conformal bootstrap, \emph{Phys. Rev. D} 86 (2012) 025022. arXiv:1203.6064.
+\bibitem{GZ2026} K.~Ghosh and Z.~Zheng, Bootstrapping 3D conformal field theories with product analytic functionals,
+arXiv:2608.06497, 2026. \url{https://arxiv.org/abs/2608.06497}
+\bibitem{KPS2014} F.~Kos, D.~Poland and D.~Simmons-Duffin, Bootstrapping mixed correlators in the 3D Ising model,
+\emph{JHEP} 11 (2014) 109. arXiv:1406.4858. \url{https://doi.org/10.1007/JHEP11(2014)109}
+\bibitem{KPSV2016} F.~Kos, D.~Poland, D.~Simmons-Duffin and A.~Vichi, Precision islands in the Ising and $O(N)$ models,
+\emph{JHEP} 08 (2016) 036. arXiv:1603.04436. \url{https://doi.org/10.1007/JHEP08(2016)036}
+\bibitem{Chang2025} C.-H.~Chang, V.~Dommes, R.~S.~Erramilli, A.~Homrich, P.~Kravchuk, A.~Liu, M.~S.~Mitchell, D.~Poland
+and D.~Simmons-Duffin, Bootstrapping the 3d Ising stress tensor, \emph{JHEP} 03 (2025) 136. arXiv:2411.15300.
+\url{https://doi.org/10.1007/JHEP03(2025)136}
+\bibitem{Reehorst2026} M.~Reehorst, Region bounds, error margins and certified positivity in the numerical conformal
+bootstrap; or the first mathematically rigorous bounds on the 3d Ising CFT critical exponents, arXiv:2610.20701, 2026.
+\bibitem{HR2013} M.~Hogervorst and S.~Rychkov, Radial coordinates for conformal blocks, \emph{Phys. Rev. D} 87 (2013)
+106004. arXiv:1303.1111.
+\bibitem{PRER2012} D.~Pappadopulo, S.~Rychkov, J.~Espin and R.~Rattazzi, OPE convergence in conformal field theory,
+\emph{Phys. Rev. D} 86 (2012) 105043. arXiv:1208.6449.
+\bibitem{DO2004} F.~A.~Dolan and H.~Osborn, Conformal partial waves and the operator product expansion, \emph{Nucl. Phys.
+B} 678 (2004) 491--507. arXiv:hep-th/0309180. \url{https://doi.org/10.1016/j.nuclphysb.2003.11.016}
+\bibitem{DO2011} F.~A.~Dolan and H.~Osborn, Conformal partial waves: further mathematical results, arXiv:1108.6194, 2011.
+\bibitem{ShmaloPower} Y.~Shmalo, Strict power decay of critical Ising correlations in three dimensions,
+2026. \url{https://doi.org/10.5281/zenodo.25184622}
+\bibitem{CLMX1} C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu, From the 3D lattice Ising model to the Ising CFT.
+I. A non-Gaussian interacting quantum field theory, 2026. \url{https://hexagonmath.org/2612.02172v1}
+\bibitem{CLMX2} C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu, From the 3D lattice Ising model to the Ising CFT.
+II. A unique conformal field theory, 2026. \url{https://hexagonmath.org/2612.03251v1}
+\bibitem{HuangCFT} T.~C.~Huang, Construction of the three-dimensional Ising conformal field theory,
+2026. \url{https://hexagonmath.org/2612.02399v2}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\small
+\renewcommand{\arraystretch}{1.18}
+\setlength{\LTpre}{4pt}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.215\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Delta_\sigma$ & dimension of the external Ising spin field & \mbox{\cref{sec:intro}} & Ising bounds, \mbox{\hyperref[cx:island]{p.~\pageref*{cx:island}}}\\
+relevant scalar & scalar of dimension below three in three dimensions & \mbox{\cref{sec:intro}} & Ising bounds, \mbox{\hyperref[cx:island]{p.~\pageref*{cx:island}}}\\
+$z,\bar z$ & cross-ratio coordinates, varied independently near $1/2$ & \mbox{\cref{sec:setup}} & opening, \mbox{\hyperref[def:cross]{p.~\pageref*{def:cross}}}\\
+$u,v$ & cross ratios $z\bar z$ and $(1-z)(1-\bar z)$ & \mbox{\cref{sec:setup}} & opening, \mbox{\hyperref[def:cross]{p.~\pageref*{def:cross}}}\\
+$\rho(z),\rho(\bar z)$ & radial coordinate map with the square root positive for $0<z<1$ & \mbox{\cref{sec:setup}} & (\ref*{eq:rho}), \mbox{\hyperref[eq:rho]{p.~\pageref*{eq:rho}}}\\
+$r,\cos\varphi$ & radial variable and cosine of the angle, fixed by the radial map & \mbox{\cref{sec:setup}} & (\ref*{eq:rho}), \mbox{\hyperref[eq:rho]{p.~\pageref*{eq:rho}}}\\
+$z=\bar z=1/2$ & crossing-symmetric point & \mbox{\cref{sec:setup}} & symmetric point, \mbox{\hyperref[def:rstar]{p.~\pageref*{def:rstar}}}\\
+$r_*$ & symmetric radius $3-2\sqrt{2}$ & \mbox{\cref{sec:setup}} & symmetric point, \mbox{\hyperref[def:rstar]{p.~\pageref*{def:rstar}}}\\
+$E,j$ & energy and spin of one radial term, with $E=\Delta+n$ in a block & \mbox{\cref{sec:setup}} & symmetric point, \mbox{\hyperref[def:radial]{p.~\pageref*{def:radial}}}\\
+$P_j$ & Legendre polynomial with $P_j(1)=1$ & \mbox{\cref{sec:setup}} & symmetric point, \mbox{\hyperref[def:radial]{p.~\pageref*{def:radial}}}\\
+radial term & single energy and spin contribution $r^E P_j(\cos\varphi)$ & \mbox{\cref{sec:setup}} & symmetric point, \mbox{\hyperref[def:radial]{p.~\pageref*{def:radial}}}\\
+primary & leading exchanged field of a block & \mbox{\cref{sec:setup}} & block, \mbox{\hyperref[def:Delta_ell]{p.~\pageref*{def:Delta_ell}}}\\
+descendant & higher-level term in the same block & \mbox{\cref{sec:setup}} & (\ref*{eq:block}), \mbox{\hyperref[eq:block]{p.~\pageref*{eq:block}}}\\
+$\Delta,\ell$ & dimension and even spin of a primary & \mbox{\cref{sec:setup}} & block convention, \mbox{\hyperref[def:Delta_ell]{p.~\pageref*{def:Delta_ell}}}\\
+$G_{\Delta,\ell}$ & block with leading term $r^\Delta P_\ell(\cos\varphi)$ & \mbox{\cref{sec:setup}} & block convention, \mbox{\hyperref[def:Delta_ell]{p.~\pageref*{def:Delta_ell}}}\\
+$n$ & even level of a descendant, starting at zero & \mbox{\cref{sec:setup}} & (\ref*{eq:block}), \mbox{\hyperref[eq:block]{p.~\pageref*{eq:block}}}\\
+$A^{\Delta,\ell}_{n,j}$, $A_{n,j}$ & radial coefficient for level $n$ and spin $j$, with the primary fixed & \mbox{\cref{sec:setup}} & (\ref*{eq:block}), \mbox{\hyperref[cx:blockcoeff]{p.~\pageref*{cx:blockcoeff}}}\\
+$\delta_{j\ell}$, $\delta_{ij}$ & Kronecker symbol, one for equal indices and zero otherwise & \mbox{\cref{sec:setup}} & (\ref*{eq:block}), \mbox{\hyperref[cx:blockcoeff]{p.~\pageref*{cx:blockcoeff}}}\\
+$d$ & dimension of the external scalar & \mbox{\cref{sec:setup}} & \nameCref{def:solution}~\ref*{def:solution}, \mbox{\hyperref[def:solution]{p.~\pageref*{def:solution}}}\\
+$\mathcal S$ & crossing solution, indexed by the exchanged primary pairs & \mbox{\cref{sec:setup}} & \nameCref{def:solution}~\ref*{def:solution}, \mbox{\hyperref[def:solution]{p.~\pageref*{def:solution}}}\\
+$p_{\Delta,\ell}$ & positive coefficient of the indicated block & \mbox{\cref{sec:setup}} & \nameCref{def:solution}~\ref*{def:solution}, \mbox{\hyperref[def:solution]{p.~\pageref*{def:solution}}}\\
+identity & vacuum contribution normalised to one, outside $\mathcal S$ & \mbox{\cref{sec:setup}} & (\ref*{eq:G}), \mbox{\hyperref[eq:G]{p.~\pageref*{eq:G}}}\\
+unitarity bounds & here $\Delta>1/2$ for scalars and $\Delta\ge\ell+1$ for $\ell\ge2$ & \mbox{\cref{sec:setup}} & \nameCref{def:solution}~\ref*{def:solution}, \mbox{\hyperref[def:solution]{p.~\pageref*{def:solution}}}\\
+$\mathcal G$ & reduced four-point function with unit identity contribution & \mbox{\cref{sec:setup}} & (\ref*{eq:G}), \mbox{\hyperref[eq:G]{p.~\pageref*{eq:G}}}\\
+$x_0$ & real coordinate of diagonal convergence, $1/2<x_0<1$ & \mbox{\cref{sec:setup}} & crossing identity, \mbox{\hyperref[cx:crossing]{p.~\pageref*{cx:crossing}}}\\
+crossing relation & exchange of $u$ and $v$ with their external powers & \mbox{\cref{sec:setup}} & crossing identity, \mbox{\hyperref[cx:crossing]{p.~\pageref*{cx:crossing}}}\\
+scalar of $\mathcal S$ & exchanged pair $(\Delta,0)$, excluding the identity & \mbox{\cref{sec:setup}} & crossing identity, \mbox{\hyperref[cx:crossing]{p.~\pageref*{cx:crossing}}}\\
+$\sigma$ & real external scalar field & \mbox{\cref{sec:setup}} & unitary case, \mbox{\hyperref[cx:field]{p.~\pageref*{cx:field}}}\\
+OPE & operator product expansion & \mbox{\cref{sec:setup}} & unitary case, \mbox{\hyperref[cx:field]{p.~\pageref*{cx:field}}}\\
+$\lambda$ & formal variable in the Legendre generating function & \mbox{\cref{sec:setup}} & series, \mbox{\hyperref[cx:lambda]{p.~\pageref*{cx:lambda}}}\\
+$x_1$ & intermediate real coordinate with $1/2<x_1<x_0$ & \mbox{\cref{sec:setup}} & local convergence, \mbox{\hyperref[cx:conv]{p.~\pageref*{cx:conv}}}\\
+$C_\ell,C_j,C_i$ & angular eigenvalue magnitude, the index times its successor & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:C_ell]{p.~\pageref*{def:C_ell}}}\\
+$x$ (angular) & polynomial variable evaluated at $\cos\varphi$ & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$m$ (angular) & positive harmonic number & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$T_m$, $U_{m-1}$ & Chebyshev polynomials of the first and second kinds, respectively & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$i,j$ (coupling) & input and output Legendre indices & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$U^m_{i,j},V^m_{i,j}$ & coefficients of $P_j$ for the cosine product and the sine times the angular derivative & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$P_i'$ & derivative with respect to the polynomial argument & \mbox{\cref{sec:blocks}} & angular factors, \mbox{\hyperref[def:UV]{p.~\pageref*{def:UV}}}\\
+$h$ & positive integer indexing the level shift $2h$ & \mbox{\cref{sec:blocks}} & (\ref*{eq:rec}), \mbox{\hyperref[eq:rec]{p.~\pageref*{eq:rec}}}\\
+$\mathcal D$ & half the quadratic Casimir operator in the block equation & \mbox{\cref{sec:blocks}} & Casimir equation, \mbox{\hyperref[def:casimir]{p.~\pageref*{def:casimir}}}\\
+$\mathcal D_z$, $\mathcal D_{\bar z}$ & one-variable parts in $z$ and $\bar z$ & \mbox{\cref{sec:blocks}} & Casimir equation, \mbox{\hyperref[def:casimir]{p.~\pageref*{def:casimir}}}\\
+$\partial_z,\partial_{\bar z}$ & partial differentiation in the indicated variable, also used in radial coordinates & \mbox{\cref{sec:blocks}} & Casimir equation, \mbox{\hyperref[def:casimir]{p.~\pageref*{def:casimir}}}\\
+$2\mathcal D$ (eigenvalue) & $\Delta(\Delta-3)+C_\ell$ on $G_{\Delta,\ell}$ & \mbox{\cref{sec:blocks}} & Casimir equation, \mbox{\hyperref[def:casimir]{p.~\pageref*{def:casimir}}}\\
+$\rho,\bar\rho$ & short forms of $\rho(z),\rho(\bar z)$ & \mbox{\cref{sec:setup}} & radial variables, \mbox{\hyperref[cx:radcoords]{p.~\pageref*{cx:radcoords}}}\\
+$\theta,\bar\theta$ & Euler derivatives in $\rho$ and $\bar\rho$ & \mbox{\cref{sec:blocks}} & chain rule, \mbox{\hyperref[def:theta_op]{p.~\pageref*{def:theta_op}}}\\
+$g,g'$ & factor $d\rho/dz$ as a function of $\rho$ and its derivative in $\rho$ & \mbox{\cref{sec:blocks}} & chain rule, \mbox{\hyperref[def:theta_op]{p.~\pageref*{def:theta_op}}}\\
+$\mathcal M$ & mixed term of the operator $\mathcal D$ & \mbox{\cref{sec:blocks}} & mixed term, \mbox{\hyperref[def:M_op]{p.~\pageref*{def:M_op}}}\\
+$\varphi$ & polar angle with $\rho=re^{i\varphi}$ & \mbox{\cref{sec:blocks}} & polar form, \mbox{\hyperref[def:polars]{p.~\pageref*{def:polars}}}\\
+$i$ (complex) & imaginary unit & \mbox{\cref{sec:blocks}} & polar form, \mbox{\hyperref[def:polars]{p.~\pageref*{def:polars}}}\\
+$R,\Phi$ & radial Euler derivative $r\partial_r$ and angular derivative $\partial_\varphi$ & \mbox{\cref{sec:blocks}} & polar form, \mbox{\hyperref[def:polars]{p.~\pageref*{def:polars}}}\\
+$\mathcal C_0$ & part of $2\mathcal D$ preserving the radial level & \mbox{\cref{sec:blocks}} & radial split, \mbox{\hyperref[def:C0Ch]{p.~\pageref*{def:C0Ch}}}\\
+$\mathcal C_h$ & operator multiplying $-2r^{2h}$ in $2\mathcal D$ & \mbox{\cref{sec:blocks}} & radial split, \mbox{\hyperref[def:C0Ch]{p.~\pageref*{def:C0Ch}}}\\
+angular Laplacian & sphere Laplacian acting on functions of the polar angle & \mbox{\cref{sec:blocks}} & angular action, \mbox{\hyperref[cx:laplace]{p.~\pageref*{cx:laplace}}}\\
+$s,t$ & increments of $z,\bar z$ from $1/2$ & \mbox{\cref{sec:blocks}} & Taylor variables, \mbox{\hyperref[def:st_tau]{p.~\pageref*{def:st_tau}}}\\
+$\tau,\tau'$ & scaled logarithm $\log(\rho/r_*)/\sqrt2$ and its derivative in the increment & \mbox{\cref{sec:blocks}} & logarithm, \mbox{\hyperref[cx:log]{p.~\pageref*{cx:log}}}\\
+$e^x$ & natural exponential & \mbox{\cref{sec:blocks}} & (\ref*{eq:angles}), \mbox{\hyperref[cx:exp]{p.~\pageref*{cx:exp}}}\\
+$m,i$ (series) & power of $(1-x)/2$ and product index $0\le i<m$ & \mbox{\cref{sec:blocks}} & Legendre series, \mbox{\hyperref[cx:poch]{p.~\pageref*{cx:poch}}}\\
+$a,b,k$ (Taylor) & powers of $s,t$ and upper bound on total order $a+b$ & \mbox{\cref{sec:blocks}} & \nameCref{lem:node}~\ref*{lem:node}, \mbox{\hyperref[lem:node]{p.~\pageref*{lem:node}}}\\
+$X,Y$ & polynomial arguments $\sqrt2 E,C_j$ of weights one and two & \mbox{\cref{sec:blocks}} & \nameCref{lem:node}~\ref*{lem:node}, \mbox{\hyperref[lem:node]{p.~\pageref*{lem:node}}}\\
+weighted degree & degree with weights one for $X$ and two for $Y$, treating $d$ as a parameter & \mbox{\cref{sec:blocks}} & Lemma~\ref*{lem:node}, \mbox{\hyperref[lem:node]{p.~\pageref*{lem:node}}}\\
+$F_{a,b}$ & Taylor coefficient polynomial after removing $r_*^E 4^d$ & \mbox{\cref{sec:blocks}} & \nameCref{lem:node}~\ref*{lem:node}, \mbox{\hyperref[lem:node]{p.~\pageref*{lem:node}}}\\
+$K$ & normalised function $(z\bar z)^{-d}\mathcal G$ with even total Taylor parity & \mbox{\cref{sec:proof}} & normalisation, \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\
+Taylor parity & simultaneous reversal of $s,t$ kills all terms of odd total order in $K$ & \mbox{\cref{sec:proof}} & crossing, \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\
+$k$ (functional) & odd order of the functional & \mbox{\cref{sec:proof}} & functional, \mbox{\hyperref[cx:coeff]{p.~\pageref*{cx:coeff}}}\\
+$m,i$ (functional) & odd total degree and exponent of $s$, with $0\le i<m/2$ & \mbox{\cref{sec:proof}} & functional, \mbox{\hyperref[cx:coeff]{p.~\pageref*{cx:coeff}}}\\
+$w_{m,i}$ & rational weights of the functional & \mbox{\cref{sec:proof}} & functional, \mbox{\hyperref[cx:coeff]{p.~\pageref*{cx:coeff}}}\\
+$\omega,f$ & linear functional and its test function & \mbox{\cref{sec:proof}} & (\ref*{eq:functional}), \mbox{\hyperref[eq:functional]{p.~\pageref*{eq:functional}}}\\
+$[s^it^{m-i}]$ & Taylor coefficient extraction & \mbox{\cref{sec:proof}} & (\ref*{eq:functional}), \mbox{\hyperref[eq:functional]{p.~\pageref*{eq:functional}}}\\
+$F_\omega$ & polynomial combining the $F_{i,m-i}$ with weights $2^{-m}w_{m,i}$ & \mbox{\cref{sec:proof}} & after the sum, \mbox{\hyperref[cx:functional]{p.~\pageref*{cx:functional}}}\\
+identity term & $4^dF_\omega(0,0,d)$ in the crossing sum & \mbox{\cref{sec:proof}} & after the sum, \mbox{\hyperref[cx:functional]{p.~\pageref*{cx:functional}}}\\
+$I,d_0,d_1$ & closed interval of external dimensions and its endpoints & \mbox{\cref{sec:proof}} & \nameCref{prop:cert}~\ref*{prop:cert}, \mbox{\hyperref[prop:cert]{p.~\pageref*{prop:cert}}}\\
+$e$ (threshold) & threshold below which a scalar is forced & \mbox{\cref{sec:proof}} & \nameCref{prop:cert}~\ref*{prop:cert}, \mbox{\hyperref[prop:cert]{p.~\pageref*{prop:cert}}}\\
+certificate & interval, threshold and functional satisfying the three sign conditions & \mbox{\cref{sec:proof}} & \nameCref{prop:cert}~\ref*{prop:cert}, \mbox{\hyperref[prop:cert]{p.~\pageref*{prop:cert}}}\\
+$\Delta_\ell$ & lower endpoint for spin $\ell$, equal to $e$ for spin zero and $\ell+1$ otherwise & \mbox{\cref{sec:proof}} & finite range, \mbox{\hyperref[cx:bound]{p.~\pageref*{cx:bound}}}\\
+$\Phi_\ell$ & action through level eight after removing $4^d r_*^\Delta$ & \mbox{\cref{sec:proof}} & finite range, \mbox{\hyperref[cx:bound]{p.~\pageref*{cx:bound}}}\\
+A, B & two certificates with thresholds $6/5$ and $3/2$ & \mbox{\cref{sec:proof}} & \nameCref{tab:cert}~\ref*{tab:cert}, \mbox{\hyperref[cx:certtable]{p.~\pageref*{cx:certtable}}}\\
+pieces & terminal boxes accepted across all sign checks & \mbox{\cref{sec:proof}} & \nameCref{tab:cert}~\ref*{tab:cert}, \mbox{\hyperref[cx:certtable]{p.~\pageref*{cx:certtable}}}\\
+spin-zero ratio & $\Phi_0 r_*^\Delta$ divided by $F_\omega(0,0,d)$ before plot scaling & \mbox{\cref{sec:proof}} & \nameCref{fig:curves}~\ref*{fig:curves}, \mbox{\hyperref[cx:curves]{p.~\pageref*{cx:curves}}}\\
+black curves & A at $1/2$ (solid) and $101/200$ (dashed) & \mbox{\cref{sec:proof}} & Figure~\ref*{fig:curves}, \mbox{\hyperref[cx:curves]{p.~\pageref*{cx:curves}}}\\
+grey curves & B at $101/200$ (solid) and $1059/2000$ (dashed) & \mbox{\cref{sec:proof}} & Figure~\ref*{fig:curves}, \mbox{\hyperref[cx:curves]{p.~\pageref*{cx:curves}}}\\
+dotted lines & scalar thresholds $6/5$ and $3/2$ & \mbox{\cref{sec:proof}} & Figure~\ref*{fig:curves}, \mbox{\hyperref[cx:curves]{p.~\pageref*{cx:curves}}}\\
+even scalar & scalar invariant under the Ising spin flip & \mbox{\cref{sec:proof}} & \nameCref{rem:ising}~\ref*{rem:ising}, \mbox{\hyperref[rem:ising]{p.~\pageref*{rem:ising}}}\\
+$\epsilon,\Delta_\epsilon$ & energy field and its scaling dimension & \mbox{\cref{sec:proof}} & thermal law, \mbox{\hyperref[cx:thermal]{p.~\pageref*{cx:thermal}}}\\
+$\nu$ & correlation length exponent under the thermal scaling relation & \mbox{\cref{sec:proof}} & thermal law, \mbox{\hyperref[cx:thermal]{p.~\pageref*{cx:thermal}}}\\
+$\alpha$ & specific heat exponent under hyperscaling & \mbox{\cref{sec:proof}} & thermal law, \mbox{\hyperref[cx:thermal]{p.~\pageref*{cx:thermal}}}\\
+$\mathbb Q,\mathbb Q(\sqrt2)$ & rationals and their real quadratic extension generated by $\sqrt2$ & \mbox{\cref{sec:computation}} & exact verifier, \mbox{\hyperref[def:PR_bern]{p.~\pageref*{def:PR_bern}}}\\
+$P,R$ (sign test) & polynomials with rational coefficients in $P+\sqrt2R$ & \mbox{\cref{sec:computation}} & exact verifier, \mbox{\hyperref[def:PR_bern]{p.~\pageref*{def:PR_bern}}}\\
+binary rational & rational with a power of two as denominator & \mbox{\cref{sec:proof}} & Table~\ref*{tab:cert}, \mbox{\hyperref[cx:certtable]{p.~\pageref*{cx:certtable}}}\\
+$u$ (tail) & reciprocal energy, extended to zero after multiplication by $u^k$ & \mbox{\cref{sec:computation}} & (\ref*{eq:chart}), \mbox{\hyperref[eq:chart]{p.~\pageref*{eq:chart}}}\\
+$w$ (tail) & spin coordinate on $[0,1]$ for the chart with $j\ge10$ & \mbox{\cref{sec:computation}} & (\ref*{eq:chart}), \mbox{\hyperref[eq:chart]{p.~\pageref*{eq:chart}}}\\
+$p,q$ (sign test) & rational parts of a coefficient $p+q\sqrt2$ & \mbox{\cref{sec:computation}} & Bernstein test, \mbox{\hyperref[cx:bern]{p.~\pageref*{cx:bern}}}\\
+Bernstein test & coefficient sign check in the tensor product Bernstein basis on each box & \mbox{\cref{sec:computation}} & Bernstein test, \mbox{\hyperref[cx:bern]{p.~\pageref*{cx:bern}}}\\
+de Casteljau split & subdivision of a box by bisection in one coordinate & \mbox{\cref{sec:computation}} & Bernstein test, \mbox{\hyperref[cx:bern]{p.~\pageref*{cx:bern}}}\\
+box & Cartesian product of closed intervals, including all endpoints & \mbox{\cref{sec:computation}} & Bernstein test, \mbox{\hyperref[cx:bern]{p.~\pageref*{cx:bern}}}\\
+controls & negated functional and relaxed lower bound of one for scalars & \mbox{\cref{sec:computation}} & two controls, \mbox{\hyperref[cx:neg]{p.~\pageref*{cx:neg}}}\\
+\end{longtable}
+\end{document}

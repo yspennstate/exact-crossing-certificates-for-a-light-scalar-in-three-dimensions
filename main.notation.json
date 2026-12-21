@@ -1,0 +1,340 @@
+{
+  "labels": {
+    "cx:bern": [
+      "5",
+      "8",
+      "section*.32"
+    ],
+    "cx:blockcoeff": [
+      "2",
+      "3",
+      "section*.7"
+    ],
+    "cx:bound": [
+      "2",
+      "7",
+      "section*.27"
+    ],
+    "cx:certtable": [
+      "4",
+      "7",
+      "section*.28"
+    ],
+    "cx:coeff": [
+      "4",
+      "6",
+      "section*.25"
+    ],
+    "cx:conv": [
+      "2",
+      "3",
+      "section*.10"
+    ],
+    "cx:crossing": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "cx:curves": [
+      "4",
+      "8",
+      "section*.29"
+    ],
+    "cx:exp": [
+      "3.2",
+      "6",
+      "section*.22"
+    ],
+    "cx:field": [
+      "2",
+      "3",
+      "section*.9"
+    ],
+    "cx:functional": [
+      "4",
+      "6",
+      "section*.26"
+    ],
+    "cx:island": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "cx:lambda": [
+      "2",
+      "3",
+      "section*.11"
+    ],
+    "cx:laplace": [
+      "3.1",
+      "5",
+      "section*.19"
+    ],
+    "cx:log": [
+      "3.2",
+      "6",
+      "section*.21"
+    ],
+    "cx:neg": [
+      "5",
+      "9",
+      "section*.33"
+    ],
+    "cx:poch": [
+      "3.2",
+      "6",
+      "section*.23"
+    ],
+    "cx:radcoords": [
+      "2",
+      "3",
+      "section*.3"
+    ],
+    "cx:thermal": [
+      "6",
+      "7",
+      "section*.30"
+    ],
+    "def:C0Ch": [
+      "3.1",
+      "4",
+      "section*.18"
+    ],
+    "def:C_ell": [
+      "3.1",
+      "4",
+      "section*.12"
+    ],
+    "def:Delta_ell": [
+      "2",
+      "3",
+      "section*.6"
+    ],
+    "def:K": [
+      "4",
+      "6",
+      "section*.24"
+    ],
+    "def:M_op": [
+      "3.1",
+      "4",
+      "section*.16"
+    ],
+    "def:PR_bern": [
+      "5",
+      "8",
+      "section*.31"
+    ],
+    "def:UV": [
+      "3.1",
+      "4",
+      "section*.13"
+    ],
+    "def:casimir": [
+      "3.1",
+      "4",
+      "section*.14"
+    ],
+    "def:cross": [
+      "2",
+      "2",
+      "section*.2"
+    ],
+    "def:polars": [
+      "3.1",
+      "4",
+      "section*.17"
+    ],
+    "def:radial": [
+      "2",
+      "3",
+      "section*.5"
+    ],
+    "def:rstar": [
+      "2",
+      "3",
+      "section*.4"
+    ],
+    "def:solution": [
+      "2",
+      "3",
+      "theorem.2"
+    ],
+    "def:st_tau": [
+      "3.2",
+      "6",
+      "section*.20"
+    ],
+    "def:theta_op": [
+      "3.1",
+      "4",
+      "section*.15"
+    ],
+    "eq:G": [
+      "3",
+      "3",
+      "equation.3"
+    ],
+    "eq:block": [
+      "2",
+      "3",
+      "equation.2"
+    ],
+    "eq:chart": [
+      "8",
+      "8",
+      "equation.8"
+    ],
+    "eq:functional": [
+      "6",
+      "6",
+      "equation.6"
+    ],
+    "eq:rec": [
+      "4",
+      "4",
+      "equation.4"
+    ],
+    "eq:rho": [
+      "1",
+      "2",
+      "equation.1"
+    ],
+    "lem:node": [
+      "4",
+      "6",
+      "theorem.4"
+    ],
+    "prop:cert": [
+      "5",
+      "7",
+      "theorem.5"
+    ],
+    "rem:ising": [
+      "6",
+      "7",
+      "theorem.6"
+    ],
+    "sec:blocks": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "sec:computation": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:proof": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:setup": [
+      "2",
+      "2",
+      "section.2"
+    ]
+  },
+  "pdf": "2b4c15136e11352d56a97796a10e20a105c5de9bf610a5d3e960037a4bc07c29",
+  "review": {
+    "items": {
+      "70:N": {
+        "reason": "Part of a bibliographic title about orthogonal symmetry and never a variable here.",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "Part of the orthogonal group name in the cited article title only.",
+        "row": 0
+      },
+      "70:P_0": {
+        "reason": "The degree zero Legendre polynomial under the stated normalization.",
+        "row": 10
+      },
+      "70:P_i": {
+        "reason": "The degree index of the Legendre polynomial is renamed in the coupling expansion.",
+        "row": 10
+      },
+      "70:R^2": {
+        "reason": "The radial differentiation operator composed twice in the differential equation.",
+        "row": 50
+      },
+      "70:T_{2h}": {
+        "reason": "Chebyshev polynomial of the first kind at even degree in the angular expansion.",
+        "row": 35
+      },
+      "70:U^{2h}_{i,j}": {
+        "reason": "First angular coupling coefficient specialized to even polynomial degree twice the summation index.",
+        "row": 37
+      },
+      "70:U_{2h-1}": {
+        "reason": "Chebyshev polynomial of the second kind at degree one below the even frequency.",
+        "row": 35
+      },
+      "70:V^{2h}_{i,j}": {
+        "reason": "Second angular coupling coefficient specialized to even polynomial degree twice the summation index.",
+        "row": 37
+      },
+      "70:\\Phi^2": {
+        "reason": "The angular differentiation operator composed twice in the angular Laplacian.",
+        "row": 50
+      },
+      "70:\\mathrm{even}": {
+        "reason": "The parity restriction is stated in the definition of the descendant level.",
+        "row": 16
+      },
+      "70:\\rho^2": {
+        "reason": "Ordinary square of the first radial coordinate in the change of variables.",
+        "row": 44
+      },
+      "70:n^2": {
+        "reason": "The square of the descendant level used to estimate the denominator.",
+        "row": 16
+      },
+      "70:r^2": {
+        "reason": "The square of the radial coordinate appears explicitly in the coordinate definition.",
+        "row": 6
+      },
+      "70:r^E": {
+        "reason": "The radial term is defined by the product of this power with the Legendre polynomial.",
+        "row": 11
+      },
+      "70:r^\\Delta": {
+        "reason": "The leading primary term has radial energy equal to the primary dimension.",
+        "row": 11
+      },
+      "70:r^{2h}": {
+        "reason": "The radius to an even power in a geometric series expansion.",
+        "row": 6
+      },
+      "70:r^{\\Delta+n}": {
+        "reason": "A level n descendant has energy equal to its primary dimension plus its level.",
+        "row": 9
+      },
+      "70:u^d": {
+        "reason": "The first cross ratio raised to the external dimension occurs on the opposite side of crossing.",
+        "row": 26
+      },
+      "70:v^d": {
+        "reason": "The second cross ratio raised to the external dimension is part of the crossing equation.",
+        "row": 26
+      },
+      "70:x^2": {
+        "reason": "Ordinary square of the angular variable in a polynomial product.",
+        "row": 33
+      },
+      "70:z^2": {
+        "reason": "A square of the first cross ratio coordinate in the Casimir operator.",
+        "row": 3
+      }
+    },
+    "source": "ef2711819aff8937d333aa287a2b498ae2036d963e0333ca52e15912acc13522"
+  },
+  "source": "ef2711819aff8937d333aa287a2b498ae2036d963e0333ca52e15912acc13522",
+  "version": "1.0"
+}
