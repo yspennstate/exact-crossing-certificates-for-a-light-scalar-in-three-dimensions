@@ -1,10 +1,10 @@
 # Exact Crossing Certificates for a Light Scalar in Three Dimensions
 
-[Read the paper](main.pdf) ? [LaTeX source](main.tex) ? [Table of notation](main.pdf#page=13) ? [Exact verifier](code/verify.py)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Table of notation](main.pdf#page=13) · [Exact verifier](code/verify.py) · [Zenodo record](https://doi.org/10.5281/zenodo.25496546)
 
 ## Abstract
 
-Consider the crossing equation for the four-point function of a real scalar of dimension d in three dimensions. We assume a convergent, countable block expansion with the identity, even spins, unitary dimensions and positive coefficients. We prove that for 1/2 ? d ? 0.5295 the expansion contains a nonidentity scalar of dimension below 3/2. For 1/2 ? d ? 0.505 we obtain the stronger bound 6/5. Neither statement requires a spectral gap. Two linear functionals with binary rational coefficients suffice. An exact sign check over ?(?2) covers every primary dimension and spin, all descendants and the entire interval of external dimensions. For the lattice Ising model this conclusion requires a conformally invariant scaling limit whose spin four-point function satisfies these hypotheses and whose spin dimension lies in the indicated range.
+Consider the crossing equation for the four-point function of a real scalar of dimension d in three dimensions. We assume a convergent, countable block expansion with the identity, even spins, unitary dimensions and positive coefficients. We prove that for 1/2 ≤ d ≤ 0.5295 the expansion contains a nonidentity scalar of dimension below 3/2. For 1/2 ≤ d ≤ 0.505 we obtain the stronger bound 6/5. Neither statement requires a spectral gap. Two linear functionals with binary rational coefficients suffice. An exact sign check over ℚ(√2) covers every primary dimension and spin, all descendants and the entire interval of external dimensions. For the lattice Ising model this conclusion requires a conformally invariant scaling limit whose spin four-point function satisfies these hypotheses and whose spin dimension lies in the indicated range.
 
 ## The two certificates
 
